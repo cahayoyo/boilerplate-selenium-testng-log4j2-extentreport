@@ -26,7 +26,7 @@ public class BaseTest {
 
     @BeforeSuite
     public void setUpReport(){
-
+        extent = ExtentReportManager.getReportInstance();
     }
 
     @BeforeMethod
