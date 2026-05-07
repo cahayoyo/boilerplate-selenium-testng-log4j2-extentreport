@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.asserts.SoftAssert;
 
 import java.time.Duration;
 
@@ -20,12 +21,15 @@ public class Helper {
         }
     }
 
-    public static void verifyElementEqualsText(WebElement element, String expectedText, String elementName) {
+    public static void verifyElementEqualsText(SoftAssert softAssert, WebElement element, String expectedText, String elementName) {
         try {
-            if (element.isDisplayed() && element.getText().equals(expectedText)) {
+            String actual = element.getText();
+            softAssert.assertEquals(actual, expectedText, elementName + " mismatch!");
+
+            if (element.isDisplayed() && actual.equals(expectedText)) {
                 Log.info("[PASS] " + elementName + " is correct.");
             } else {
-                Log.error("[FAILED] " + elementName + " is incorrect. Actual : " + element.getText());
+                Log.error("[FAILED] " + elementName + " is incorrect. Actual : " + actual);
             }
         }catch(Exception e) {
             Log.error("[FAIL] " + elementName + " not found or error: " + e.getMessage());
@@ -45,9 +49,11 @@ public class Helper {
         }
     }
 
-    public static void verifyEqualsUrl(WebDriver driver, String expectedUrl, String platformName) {
+    public static void verifyEqualsUrl(SoftAssert softAssert, WebDriver driver, String expectedUrl, String platformName) {
         try {
             String actualUrl = driver.getCurrentUrl();
+            softAssert.assertEquals(actualUrl, expectedUrl, platformName + " mismatch!");
+
             if (actualUrl.equals(expectedUrl)) {
                 Log.info("[PASS] - Redirected to " + platformName + ".");
             } else {
